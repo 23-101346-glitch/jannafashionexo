@@ -4,22 +4,19 @@ html, body {
   background: #11120D;
   overflow-x: hidden;
   scroll-behavior: smooth;
-
 }
 
 .page {
   width: 100%;
 }
 
-/* first scene */
 .stage {
   width: 100vw;
   height: 100vh;
   position: relative;
-  margin-top: 50px
+  margin-top: 50px;
 }
 
-/* title */
 .title {
   position: absolute;
   top: 30%;
@@ -27,96 +24,67 @@ html, body {
   width: 80vw;
   height: 40vh;
   transform: translate(-50%, -50%);
-  background-image: url(../assets/title.png);
-  background-size: contain;
-  background-repeat: no-repeat;
-  background-position: center;
+  background: url(../assets/title.png) center / contain no-repeat;
 }
 
-/* cards */
 .card {
   position: absolute;
   top: 50%;
   left: 50%;
-
   width: 280px;
   height: 370px;
-
   object-fit: cover;
   border-radius: 16px;
-
-  box-shadow: 0 40px 120px rgba(0,0,0,0.8);
-
+  box-shadow: 0 40px 120px rgba(0, 0, 0, 0.119);
   transform: translate(-50%, -50%);
   will-change: transform;
-
-  transition: transform 0.8s cubic-bezier(0.22, 1, 0.36, 1),
-              opacity 0.8s ease;
+  transition: transform 0.8s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.8s ease;
 }
 
-/* section 2 */
 .s2 {
   width: 100%;
   min-height: 120vh;
-
   display: flex;
   align-items: center;
   justify-content: center;
-
-  color: white;
+  color: #fff;
   position: relative;
   z-index: 5;
-  margin-top: -520px;
+  
 }
 
-/* glass card (NOW scroll controlled) */
 .s2div {
   width: 520px;
-  height: 340px;
-
+  height: 400px;
   display: flex;
-  align-items: center;
-  justify-content: center;
   flex-direction: column;
-
+  justify-content: space-between;
+  align-items: center;
   padding: 40px;
-
   background: rgba(20, 20, 18, 0.35);
   backdrop-filter: blur(18px);
   -webkit-backdrop-filter: blur(18px);
-
   border: 1px solid rgba(255, 255, 255, 0.06);
   border-radius: 24px;
-
   box-shadow: 0 40px 120px rgba(0, 0, 0, 0.55);
-
   position: relative;
   overflow: hidden;
-
+   
   opacity: 0;
   transform: translateY(80px) scale(0.95);
-
   transition: all 0.6s ease;
 }
 
-/* glow */
 .s2div::before {
   content: "";
   position: absolute;
   inset: 0;
-
-  background: radial-gradient(
-    circle at top left,
-    rgba(255, 255, 255, 0.08),
-    transparent 60%
-  );
-
+  background: radial-gradient(circle at top left, rgba(255, 255, 255, 0.08), transparent 60%);
   pointer-events: none;
 }
 
-/* text */
 .vision {
-  color: #FFF;
+  color: #fff;
   text-align: center;
   font-family: "play";
   font-size: 42px;
@@ -130,4 +98,188 @@ html, body {
   font-family: "in";
   font-size: 17px;
   line-height: 31px;
+}
+
+.s3 {
+      width: 100%;
+    min-height: 800px;
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    gap: 300px;
+}
+
+.designersOverlay {
+  position: absolute;
+  top: 35%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 70%;
+  display: flex;
+  justify-content: space-between;
+  z-index: 10;
+}
+
+.designerItem {
+  opacity: 0;
+  transform: translate3d(160px, 20px, 0) scale(0.96);
+  filter: blur(8px);
+  transition:
+    transform 1.5s cubic-bezier(0.16, 1, 0.3, 1),
+    opacity 1.2s ease,
+    filter 1.5s ease;
+}
+
+.designerItem.show {
+  opacity: 1;
+  transform: translate3d(0, 0, 0) scale(1);
+  filter: blur(0);
+}
+
+.designerItem:nth-child(1) { transition-delay: 0.05s; }
+.designerItem:nth-child(2) { transition-delay: 0.18s; }
+.designerItem:nth-child(3) { transition-delay: 0.32s; }
+
+.designerItem:hover {
+  transform: translateY(-6px) scale(1.02);
+  transition: all 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.designers {
+  position: relative;
+  z-index: 1;
+  color: #fff;
+  text-align: center;
+  font-family: "play";
+  font-size: 250.32px;
+  font-weight: 700;
+  line-height: 250.32px;
+  opacity: 0;
+  transform: translateY(100px) scale(0.95);
+  margin-top: -425px;
+  filter: blur(10px);
+}
+
+.designers.show {
+  animation: designersReveal 1.5s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@keyframes designersReveal {
+  0% {
+    opacity: 0;
+    transform: translateY(120px) scale(0.9);
+    filter: blur(12px);
+    letter-spacing: 20px;
+  }
+
+  60% {
+    opacity: 1;
+    filter: blur(2px);
+  }
+
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+    filter: blur(0);
+    letter-spacing: normal;
+  }
+}   
+.s4 {
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-top: -150px;
+
+  opacity: 0;
+  transform: translateY(120px) scale(0.92);
+  filter: blur(10px);
+  transition: all 1.2s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.s4.show {
+  opacity: 1;
+  transform: translateY(0px) scale(1);
+  filter: blur(0);
+}
+
+.s4div {
+  opacity: 0;
+  transform: translateY(40px);
+  transition: all 1s ease 0.2s;
+    width: 923.589px;
+height: 350.591px;
+border: 0.7px solid rgba(255, 255, 255, 0.10);
+background: rgba(255, 255, 255, 0.05);
+ justify-content: center;
+  align-items: center;
+  gap: 20PX;
+  display: flex;
+  flex-direction: column;
+}
+
+.s4.show .s4div {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.eaa{
+  color: #FFF;
+  text-align: center;
+  font-family: "play";
+  font-size: 51.046px;
+  font-style: normal;
+  font-weight: 700;
+  line-height: 56.151px; /* 110% */
+}
+.pe{
+  color: rgba(255, 255, 255, 0.80);
+text-align: center;
+font-family:'in';
+font-size: 14.88px;
+font-style: normal;
+font-weight: 400;
+line-height: 26.783px; /* 180% */
+width: 572.21px;
+flex-shrink: 0;
+}
+.emaildiv{
+  display: flex;
+  width: 392.123px;
+  height: 50.416px;
+  align-items: flex-start;
+  gap: 14.004px;
+}
+.email{
+  display: flex;
+width: 234.103px;
+height: 50.416px;
+padding: 14.004px 21.007px;
+align-items: center;
+flex-shrink: 0;
+border: 0.7px solid rgba(255, 255, 255, 0.20);
+background: rgba(255, 255, 255, 0.10);
+color: rgba(255, 255, 255, 0.40);
+font-family: 'in';
+font-size: 14.004px;
+font-style: normal;
+font-weight: 400;
+line-height: normal;
+}
+.ebt{
+  display: flex;
+  padding: 18.031px 36.004px 14.385px 35.011px;
+  justify-content: center;
+  align-items: center;
+  background: #FFF;
+  color: #000;
+  text-align: center;
+  font-family:'in';
+  font-size: 11.379px;
+  font-style: normal;
+  font-weight: 500;
+  line-height: 17.068px; /* 150% */
+  letter-spacing: 1.138px;
 }

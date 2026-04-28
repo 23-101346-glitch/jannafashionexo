@@ -1,0 +1,42 @@
+.arrowbt {
+    display: flex;
+    width: 251.308px;
+    height: 20.154px;
+    justify-content: center;
+    align-items: center;
+    gap: 8.268px;
+    cursor: pointer;
+    transition: all 0.35s ease;
+}
+
+.arrowtext {
+    color: #FFF;
+    font-family: 'in';
+    font-size: 13.436px;
+    font-weight: 500;
+    line-height: 20.154px;
+    letter-spacing: 1.344px;
+
+    transition: all 0.35s ease;
+}
+
+.arrow {
+    width: 18.604px;
+    height: 18.604px;
+    background-image: url(../../assets/arrIcon.svg);
+    background-size: contain;
+    background-repeat: no-repeat;
+
+    transition: all 0.35s ease;
+}
+.arrowbt:hover {
+    transform: translateY(-2px) scale(1.05);
+}
+
+.arrowbt:hover .arrowtext {
+    letter-spacing: 2px;
+    text-shadow: 0 0 8px rgba(255,255,255,0.6);
+}
+.arrowbt:hover .arrow {
+    transform: translateX(6px) rotate(5deg);
+}

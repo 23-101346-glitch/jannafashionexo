@@ -1,0 +1,78 @@
+.disdiv{
+  display: flex;
+  width: 314.303px;
+  height: 449.888px;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 20.979px;
+  position: relative;
+  cursor: pointer;
+  transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.dphoto{
+  width: 314.025px;
+  height: 419.518px;
+  flex-shrink: 0;
+  aspect-ratio: 125/167;
+  object-fit: cover;
+  border-radius: 14px;
+  transition:
+    transform 0.8s cubic-bezier(0.22, 1, 0.36, 1),
+    filter 0.8s ease;
+}
+.dtext{
+  color: #FFF;
+  font-family: 'in';
+  font-size: 14.784px;
+  font-weight: 500;
+  line-height: 19.219px;
+  letter-spacing: 1.478px;
+  text-transform: uppercase;
+  opacity: 0.7;
+  transition:
+    transform 0.6s ease,
+    opacity 0.6s ease,
+    letter-spacing 0.6s ease;
+}
+.disdiv:hover {
+  transform: translateY(-18px) scale(1.03);
+}
+
+.disdiv:hover .dphoto {
+  transform: scale(1.08) rotate(-1.5deg);
+  filter: brightness(1.15) contrast(1.1);
+}
+
+.disdiv:hover .dtext {
+  opacity: 1;
+  letter-spacing: 3px;
+  ;
+}
+.disdiv::before {
+  content: "";
+  position: absolute;
+  inset: -10px;
+  background: radial-gradient(
+    circle at center,
+    rgba(255,255,255,0.12),
+    transparent 60%
+  );
+  opacity: 0;
+  transition: opacity 0.6s ease;
+  z-index: -1;
+}
+.disdiv:hover::before {
+  opacity: 1;
+}
+.disdiv::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 14px;
+  opacity: 0;
+  transition: opacity 0.6s ease;
+}
+.disdiv:hover::after {
+  opacity: 1;
+}

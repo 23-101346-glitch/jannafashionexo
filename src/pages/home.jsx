@@ -5,21 +5,37 @@ import i1 from '../assets/img1.png';
 import i2 from '../assets/img2.png';
 import i3 from '../assets/img3.png';
 import i4 from '../assets/img4.png';
-import i5 from '../assets/img5.jpg';
-import i6 from '../assets/img6.jpg';
-import i7 from '../assets/img7.jpg';
-import i8 from '../assets/img7.jpg';
-import i9 from '../assets/img6.jpg';
+import i5 from '../assets/img19.png';
+import i6 from '../assets/img4.png';
+import i7 from '../assets/img4.png';
+import i8 from '../assets/img9.png';
+import i9 from '../assets/img19.png';
+
+import d1 from '../assets/d1.png';
+import d2 from '../assets/d2.png';
+import d3 from '../assets/d3.png';
 
 import Nav from '../components/layout/nav';
+import Arrowbt from '../components/common/arrowbt';
+import Designers from '../components/common/designers';
 
 const images = [i1, i2, i3, i4, i5, i6, i7, i8, i9];
+
+const designers = [
+  { img: d1, name: "Ahmed Hamdy" },
+  { img: d2, name: "Maison Farah Wali" },
+  { img: d3, name: "Salma Khalil" }
+];
 
 const Home = () => {
   const cardsRef = useRef([]);
   const s2Ref = useRef(null);
+  const designersRef = useRef(null);
+  const designersCardsRef = useRef([]);
+  const s4Ref = useRef(null);
 
   useEffect(() => {
+
     const cards = document.querySelectorAll('.card');
 
     cards.forEach((el, i) => {
@@ -36,12 +52,11 @@ const Home = () => {
 
     const handleScroll = () => {
       const scrollY = window.scrollY;
-
       const progress = Math.min(scrollY / 700, 1);
-      const cards = cardsRef.current;
 
-      // 🃏 CARDS TRANSITION
-      cards.forEach((card, i) => {
+      cardsRef.current.forEach((card, i) => {
+        if (!card) return;
+
         const cols = 3;
         const spacing = 340;
 
@@ -64,30 +79,70 @@ const Home = () => {
           rotate(${startR * (1 - progress)}deg)
           scale(${1 - progress * 0.15})
         `;
-
-        card.style.opacity = 1;
       });
 
-      // ✨ S2 REVEAL ON SCROLL
-      const s2 = s2Ref.current;
-
-      if (s2) {
+      if (s2Ref.current) {
         const revealStart = 300;
+
         const s2Progress = Math.min(
           Math.max((scrollY - revealStart) / 500, 0),
           1
         );
 
-        s2.style.opacity = s2Progress;
-        s2.style.transform = `
+        s2Ref.current.style.opacity = s2Progress;
+        s2Ref.current.style.transform = `
           translateY(${(1 - s2Progress) * 80}px)
           scale(${0.95 + s2Progress * 0.05})
         `;
       }
+
     };
 
     window.addEventListener('scroll', handleScroll, { passive: true });
-    return () => window.removeEventListener('scroll', handleScroll);
+
+    const designersTitle = designersRef.current;
+
+    const titleObserver = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('show');
+        }
+      },
+      { threshold: 0.4 }
+    );
+
+    if (designersTitle) titleObserver.observe(designersTitle);
+
+    const designerCards = designersCardsRef.current;
+
+    const cardsObserver = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('show');
+        }
+      });
+    }, { threshold: 0.3 });
+
+    designerCards.forEach(el => el && cardsObserver.observe(el));
+
+    const s4Observer = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('show');
+        }
+      },
+      { threshold: 0.2 }
+    );
+
+    if (s4Ref.current) s4Observer.observe(s4Ref.current);
+
+    return () => {
+      window.removeEventListener('scroll', handleScroll);
+      if (designersTitle) titleObserver.disconnect();
+      designerCards.forEach(el => el && cardsObserver.unobserve(el));
+      if (s4Ref.current) s4Observer.unobserve(s4Ref.current);
+    };
+
   }, []);
 
   return (
@@ -95,6 +150,7 @@ const Home = () => {
       <Nav />
 
       <div className="page">
+
         <div className="stage">
           <div className="title"></div>
 
@@ -114,11 +170,49 @@ const Home = () => {
             <h6 className="vision">Where Vision Meets Tradition</h6>
             <p className="p1">
               Experience the convergence of contemporary design and cultural heritage.
-              Egypt Fashion Week showcases the finest emerging and established designers
-              from across the MENA region.
+              Egypt Fashion Week showcases the finest emerging and established designers.
             </p>
+            <Arrowbt arrr="EXPLORE COLLECTION" />
           </div>
         </section>
+
+        <section className="s3">
+
+          <div className="designersOverlay">
+
+            {designers.map((d, i) => (
+              <div
+                key={i}
+                className="designerItem"
+                ref={(el) => (designersCardsRef.current[i] = el)}
+              >
+                <Designers dphoto={d.img} dtext={d.name} />
+              </div>
+            ))}
+
+          </div>
+
+          <h6 className="designers" ref={designersRef}>
+            Featured Designers
+          </h6>
+
+          <Arrowbt arrr="VIEW ALL" />
+
+        </section>
+
+        <section className='s4' ref={s4Ref}>
+          <div className='s4div'>
+            <h5 className='eaa'>Exclusive Access Awaits</h5>
+            <p className='pe'>
+              Subscribe to receive early access to tickets, designer announcements, and exclusive backstage content.
+            </p>
+            <div className='emaildiv'>
+              <div className='email'>Enter your email</div>
+              <button className='ebt'>SUBSCRIBE</button>
+            </div>
+          </div>
+        </section>
+
       </div>
     </>
   );
