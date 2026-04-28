@@ -15,9 +15,14 @@ import d1 from '../assets/d1.png';
 import d2 from '../assets/d2.png';
 import d3 from '../assets/d3.png';
 
+import w1 from '../assets/w1.png';
+import w2 from '../assets/w2.png';
+import w3 from '../assets/w3.png';
+
 import Nav from '../components/layout/nav';
 import Arrowbt from '../components/common/arrowbt';
 import Designers from '../components/common/designers';
+import Wte from '../components/common/wte';
 
 const images = [i1, i2, i3, i4, i5, i6, i7, i8, i9];
 
@@ -33,6 +38,7 @@ const Home = () => {
   const designersRef = useRef(null);
   const designersCardsRef = useRef([]);
   const s4Ref = useRef(null);
+  const s5Ref = useRef(null);
 
   useEffect(() => {
 
@@ -95,7 +101,6 @@ const Home = () => {
           scale(${0.95 + s2Progress * 0.05})
         `;
       }
-
     };
 
     window.addEventListener('scroll', handleScroll, { passive: true });
@@ -136,11 +141,23 @@ const Home = () => {
 
     if (s4Ref.current) s4Observer.observe(s4Ref.current);
 
+    const s5Observer = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('show');
+        }
+      },
+      { threshold: 0.25 }
+    );
+
+    if (s5Ref.current) s5Observer.observe(s5Ref.current);
+
     return () => {
       window.removeEventListener('scroll', handleScroll);
       if (designersTitle) titleObserver.disconnect();
       designerCards.forEach(el => el && cardsObserver.unobserve(el));
       if (s4Ref.current) s4Observer.unobserve(s4Ref.current);
+      if (s5Ref.current) s5Observer.unobserve(s5Ref.current);
     };
 
   }, []);
@@ -209,6 +226,21 @@ const Home = () => {
             <div className='emaildiv'>
               <div className='email'>Enter your email</div>
               <button className='ebt'>SUBSCRIBE</button>
+            </div>
+          </div>
+        </section>
+
+        <section className='s5' ref={s5Ref}>
+          <div className='s5div'>
+            <div className='tiledd'>
+              <h2>Experience</h2>
+              <h4>What to Expect</h4>
+            </div>
+
+            <div className='whattoex'>
+              <Wte wte={w1} wtet='World-Class Shows' wtep='Experience runway presentations that rival fashion capitals worldwide with professional production and staging.'/>
+              <Wte wte={w2} wtet='Exclusive Access' wtep='Get behind-the-scenes access to designers, collections, and fashion week moments.'/>
+              <Wte wte={w3} wtet='Cultural Fusion' wtep='Where modern design meets Egyptian heritage in a unique global showcase.'/>
             </div>
           </div>
         </section>

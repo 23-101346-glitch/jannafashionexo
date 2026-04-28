@@ -1,0 +1,58 @@
+.wted2 {
+    width: 322.164px;
+    height: 225.573px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    align-items: center;
+
+    transition: all 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+    cursor: pointer;
+}
+
+.wted2:hover {
+    transform: translateY(-12px) scale(1.04);
+    filter: drop-shadow(0 25px 40px rgba(0, 0, 0, 0.4));
+}
+
+.iconwte {
+    width: 66.713px;
+    height: 66.713px;
+
+    transition: all 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.wted2:hover .iconwte {
+    transform: rotate(-6deg) scale(1.1);
+}
+
+.wtetext {
+    color: #FFF;
+    text-align: center;
+    font-family: "Playfair Display";
+    font-size: 20.848px;
+    font-weight: 700;
+    line-height: 27.102px;
+
+    transition: all 0.4s ease;
+}
+
+.wted2:hover .wtetext {
+    letter-spacing: 1px;
+    transform: translateY(-2px);
+}
+
+.wtep {
+    color: rgba(255, 255, 255, 0.70);
+    text-align: center;
+    font-family: 'in';
+    font-size: 16.678px;
+    font-weight: 400;
+    line-height: 30.021px;
+
+    transition: all 0.4s ease;
+}
+
+.wted2:hover .wtep {
+    color: rgba(255, 255, 255, 0.95);
+}
