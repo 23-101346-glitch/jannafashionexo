@@ -1,0 +1,133 @@
+html, body {
+  margin: 0;
+  padding: 0;
+  background: #11120D;
+  overflow-x: hidden;
+  scroll-behavior: smooth;
+
+}
+
+.page {
+  width: 100%;
+}
+
+/* first scene */
+.stage {
+  width: 100vw;
+  height: 100vh;
+  position: relative;
+  margin-top: 50px
+}
+
+/* title */
+.title {
+  position: absolute;
+  top: 30%;
+  left: 50%;
+  width: 80vw;
+  height: 40vh;
+  transform: translate(-50%, -50%);
+  background-image: url(../assets/title.png);
+  background-size: contain;
+  background-repeat: no-repeat;
+  background-position: center;
+}
+
+/* cards */
+.card {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+
+  width: 280px;
+  height: 370px;
+
+  object-fit: cover;
+  border-radius: 16px;
+
+  box-shadow: 0 40px 120px rgba(0,0,0,0.8);
+
+  transform: translate(-50%, -50%);
+  will-change: transform;
+
+  transition: transform 0.8s cubic-bezier(0.22, 1, 0.36, 1),
+              opacity 0.8s ease;
+}
+
+/* section 2 */
+.s2 {
+  width: 100%;
+  min-height: 120vh;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  color: white;
+  position: relative;
+  z-index: 5;
+  margin-top: -520px;
+}
+
+/* glass card (NOW scroll controlled) */
+.s2div {
+  width: 520px;
+  height: 340px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+
+  padding: 40px;
+
+  background: rgba(20, 20, 18, 0.35);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  border-radius: 24px;
+
+  box-shadow: 0 40px 120px rgba(0, 0, 0, 0.55);
+
+  position: relative;
+  overflow: hidden;
+
+  opacity: 0;
+  transform: translateY(80px) scale(0.95);
+
+  transition: all 0.6s ease;
+}
+
+/* glow */
+.s2div::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+
+  background: radial-gradient(
+    circle at top left,
+    rgba(255, 255, 255, 0.08),
+    transparent 60%
+  );
+
+  pointer-events: none;
+}
+
+/* text */
+.vision {
+  color: #FFF;
+  text-align: center;
+  font-family: "play";
+  font-size: 42px;
+  font-weight: 700;
+  line-height: 72px;
+}
+
+.p1 {
+  color: rgba(255, 255, 255, 0.7);
+  text-align: center;
+  font-family: "in";
+  font-size: 17px;
+  line-height: 31px;
+}

@@ -1,0 +1,102 @@
+@font-face {
+    font-family: 'in';
+    src: url(../fonts/Inter-VariableFont_opsz\,wght.ttf);
+}
+@font-face {
+    font-family: 'mi';
+    src: url(../fonts/micross.ttf)
+}
+@font-face {
+    font-family: 'play';
+    src: url(../fonts/PlayfairDisplay-VariableFont_wght.ttf)
+}
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body{
+    width: 100%;
+    height: 100%;
+
+    overflow: hidden;
+}
+
+.container {
+  height: 100vh;
+  width: 100%;
+  overflow: hidden;
+  background: black;
+  position: relative;
+}
+
+/* BACKGROUND IMAGE */
+.bg-image {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 120%;
+  height: 120%;
+  object-fit: cover;
+  transform: translate(-50%, -50%) scale(1.6);
+  transition: transform 0.25s ease-out;
+  will-change: transform;
+  z-index: 1;
+}
+
+/* LOGO */
+.logo {
+  position: absolute;
+  top: 30px;
+  left: 50%;
+  transform: translateX(-50%);
+  
+  width: 141px;
+  height: 48px;
+  background-image: url(../assets/logo\ 2.png);
+  background-size: contain;
+  background-repeat: no-repeat;
+
+  z-index: 10;
+}
+
+/* CENTER TEXT BLOCK */
+.home1 {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 23px;
+
+  z-index: 5;
+  text-align: center;
+}
+
+/* INNER TEXT */
+.home2 {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+}
+
+h1{
+    color: #FFF;
+    font-family: "play";
+    font-size: 64px;
+    font-weight: 700;
+    letter-spacing: 6px;
+}
+
+.fashionweek{
+    color: #FFF;
+    font-family: 'in';
+    font-size: 48px;
+    font-weight: 200;
+    letter-spacing: 7px;
+}

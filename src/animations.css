@@ -1,0 +1,59 @@
+.floatIn{
+  animation: float-in 500ms ease-in-out  ;
+}
+@keyframes float-in {
+  0%   { 
+    opacity: 0;
+    transform: translateY(40px) }
+  100%  { 
+    opacity: 1;
+    transform: translateY(0) }
+}
+@keyframes fade-in {
+  0%   { 
+    filter: blur(4px);
+    opacity: 0;
+  }
+  100%  { 
+    filter: blur(0px);
+    opacity: 1;
+  }
+}
+
+.fadeIn{
+  animation: fade-in 1200ms 200ms ease-in-out both ;
+}
+@keyframes scrollRight {
+  0% {
+    transform: translateX(-50%);
+  }
+  100% {
+    transform: translateX(0%);
+  }
+}
+.floatIn2{
+    animation: float-in 1s cubic-bezier(0.550, 0.085, 0.680, 0.530) both;
+
+}
+.scrollAnimate{
+    view-timeline: --scroll-tl;
+    animation-timeline: --scroll-tl;
+    animation-delay: cover 10%;
+    animation-range: cover 10% cover 35%;
+}
+.moveIn{
+    position: relative;
+    transform: translateY(100px);
+    animation: move-in 1s cubic-bezier(0.550, 0.085, 0.680, 0.530) both;
+}
+@keyframes move-in{
+  0% {
+    transform: translateY(100px);
+    opacity: 0;
+  }
+100% {
+    transform: translateY(0px);
+    opacity: 1;
+  }
+}
+  
