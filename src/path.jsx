@@ -6,6 +6,7 @@ import Home from './pages/home';
 import Start from './pages/start';
 import About from './pages/about';
 import Ourdesigners from './pages/designerss';
+import Schedule from './pages/schedule';
 
 function Paths() {
   const [loading, setLoading] = useState(true);
@@ -32,7 +33,7 @@ function Paths() {
             <Route path="/home" element={<Home />} />
             <Route path="/about" element={<About />} />
             <Route path="/designers" element={<Ourdesigners />} />
-            
+              <Route path="/schedule" element={<Schedule />} />
           </>
         )}
 
