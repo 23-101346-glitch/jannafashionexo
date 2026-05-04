@@ -4,7 +4,7 @@ import { Link } from "react-router-dom";
 
 const Nav = () => {
   return (
-    <nav>
+    <nav className="PP">
       
       <div className="navdiv1">
         <div className="logoo"></div>

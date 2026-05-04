@@ -1,0 +1,39 @@
+.wcd1{
+    display: flex;
+height: 51.4px;
+align-items: flex-start;
+gap: 16px;
+flex-shrink: 0;
+align-self: stretch;
+}
+.yellowthing{
+    width: 4px;
+height: 48px;
+background: #B39872;
+}
+.wcc{
+    display: flex;
+width: 344.462px;
+height: 51.4px;
+flex-direction: column;
+align-items: flex-start;
+gap: 8px;
+}
+.wcp1{
+    color: #FFF;
+font-family: 'in';
+font-size: 14px;
+font-style: normal;
+font-weight: 500;
+line-height: 21px; /* 150% */
+letter-spacing: 1.4px;
+text-transform: uppercase;
+}
+.wcp2{
+    color: rgba(255, 255, 255, 0.70);
+font-family: 'n';
+font-size: 14px;
+font-style: normal;
+font-weight: 400;
+line-height: 22.4px; /* 160% */
+}

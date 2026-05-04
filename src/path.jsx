@@ -4,6 +4,7 @@ import { BrowserRouter, Routes, Route} from 'react-router-dom';
 import Loading from './pages/loading';
 import Home from './pages/home';
 import Start from './pages/start';
+import About from './pages/about';
 
 function Paths() {
   const [loading, setLoading] = useState(true);
@@ -28,6 +29,7 @@ function Paths() {
           <>
             <Route path="/" element={<Start />} />
             <Route path="/home" element={<Home />} />
+            <Route path="/about" element={<About />} />
 
             
           </>
