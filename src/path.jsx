@@ -7,6 +7,7 @@ import Start from './pages/start';
 import About from './pages/about';
 import Ourdesigners from './pages/designerss';
 import Schedule from './pages/schedule';
+import Tickets from './pages/tickets';
 
 function Paths() {
   const [loading, setLoading] = useState(true);
@@ -23,10 +24,9 @@ function Paths() {
     <BrowserRouter>
       <Routes>
 
-        {/* Loading route */}
+ 
         {loading && <Route path="*" element={<Loading />} />}
 
-        {/* App routes */}
         {!loading && (
           <>
             <Route path="/" element={<Start />} />
@@ -34,6 +34,7 @@ function Paths() {
             <Route path="/about" element={<About />} />
             <Route path="/designers" element={<Ourdesigners />} />
               <Route path="/schedule" element={<Schedule />} />
+               <Route path="/tickets" element={<Tickets />} />
           </>
         )}
 
