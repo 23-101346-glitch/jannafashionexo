@@ -1,0 +1,145 @@
+.actualticket{
+    height: 396.133px;
+    align-self: stretch;
+    border-radius: 19.138px;
+    display: flex;
+    padding: 30px 29px;
+    justify-content: space-between;
+    align-items: center;
+    border: 0.957px solid rgba(255, 255, 255, 0.10);
+    background: rgba(255, 255, 255, 0.05);
+}
+.infodivtt{
+    display: flex;
+    width: 475.586px;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 19px;
+}
+.ttttitle{
+    color: #FFF;
+font-size: 28.707px;
+font-style: normal;
+font-weight: 400;
+line-height: 38.277px; /* 133.333% */
+letter-spacing: 2.871px;
+}
+.ticcp{
+    color: rgba(255, 255, 255, 0.60);
+font-family: 'in';
+font-size: 19.138px;
+font-style: normal;
+font-weight: 400;
+line-height: 28.707px; /* 150% */
+}
+.yeelowdo{
+    display: flex;
+    height: 90.907px;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 9.569px;
+    align-self: stretch;
+}
+.yelchild{
+    display: flex;
+    padding-right: 318.84px;
+    align-items: center;
+    gap: 9.569px;
+    align-self: stretch;
+}
+.yellowdot{
+    width: 7.177px;
+    height: 7.177px;
+    border-radius: 32108666px;
+    background: #FFB900;
+}
+.yellowtext{
+    color: rgba(255, 255, 255, 0.50);
+    font-family: 'in';
+    font-size: 16.746px;
+    font-style: normal;
+    font-weight: 400;
+    line-height: 23.923px; /* 142.857% */
+}
+.ticcprice{
+     width: 409.876px;
+    height: 49.745px;
+    display: flex;
+    justify-content: space-between;
+}
+.ticpriceee{
+    color: #FFF;
+    font-family: "play";
+    font-size: 43.061px;
+    font-style: normal;
+    font-weight: 700;
+    line-height: 47.846px; /* 111.111% */
+}
+.numberofticket {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 20px;
+
+  background: rgba(255,255,255,0.05);
+  backdrop-filter: blur(10px);
+
+  padding: 15px 25px;
+  border-radius: 50px;
+
+  width: fit-content;
+}
+
+/* buttons */
+.numberofticket button {
+  width: 40px;
+  height: 40px;
+  border: none;
+  border-radius: 50%;
+
+  background: #1c1d18;
+  color: white;
+  font-size: 22px;
+  cursor: pointer;
+
+  transition: all 0.2s ease;
+}
+
+.numberofticket button:hover {
+  background: #2a2b25;
+  transform: scale(1.1);
+}
+
+/* number */
+.numberofticket span {
+  font-size: 20px;
+  font-family: 'play';
+  color: white;
+  min-width: 30px;
+  text-align: center;
+}
+.atc{
+    display: flex;
+    padding: 15.071px 39.376px 13.559px 38.277px;
+    justify-content: center;
+    align-items: center;
+    border-radius: 11.961px;
+    background: #FFF;
+    color: #000;
+    text-align: center;
+    font-family: 'in';
+    font-size: 16.746px;
+    font-style: normal;
+    font-weight: 500;
+    line-height: 23.923px; /* 142.857% */
+    letter-spacing: 1.675px;
+}
+.bigdiv{
+    display: flex;
+padding-bottom: 168.46px;
+flex-direction: column;
+align-items: flex-start;
+gap: 38.464px;
+align-self: stretch;
+margin-top: 30px;
+}

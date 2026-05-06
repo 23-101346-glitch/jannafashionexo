@@ -1,0 +1,59 @@
+.ticket2{
+    width: 609px;
+    height: 243px;
+    justify-content: space-between;
+    display: flex;
+    flex-direction: row;
+    gap: -21px;
+}
+.tickpic2{
+    width: 311px;
+    height: 243px;
+    border-radius: 16.746px 0 0 16.746px;
+    background: linear-gradient(0deg, rgba(0, 0, 0, 0.60) 0%, rgba(0, 0, 0, 0.00) 100%),  lightgray 50% / cover no-repeat;
+}
+.polka {
+  width: 298px;
+  height: 343px;
+  margin-top: -40px;
+  background-image: url(../../assets/polkacontainer.png);
+  background-repeat: no-repeat;
+  background-position: center;
+  padding: 20px;
+  box-sizing: border-box;
+  background-origin: content-box;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+.efwdiv{
+    display: flex;
+    width: 200.952px;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 19px;
+}
+.efwdiv2{
+    width: 200.952px;
+    height: 48.468px;
+    display: flex;
+    flex-direction: column;
+
+}
+.efww{
+    color: #000;
+    font-family: "play";
+    font-size: 16.746px;
+    font-style: normal;
+    font-weight: 700;
+    line-height: 23.923px; /* 142.857% */
+    letter-spacing: 1.675px;
+}
+.singleshow{
+    color: #000;
+    font-size: 14.354px;
+    font-style: normal;
+    font-weight: 400;
+    line-height: 19.138px; /* 133.333% */
+    letter-spacing: 0.718px;
+}

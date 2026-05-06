@@ -127,6 +127,25 @@ html, body {
     opacity: 1;
   }
 }
+.ticketss2{
+    height: 4495px;
+    width: 100%;
+    justify-content: center;
+  
+     display: flex;
+}
+.ticketss2d {
+  width: 1260px;
+  height: 4383px;
+
+  padding: 200px 50px 0 50px; /* top right bottom left */
+  box-sizing: border-box;
+
+  background-image: url(../assets/BIGTICKET.png);
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+}
 
 
 
