@@ -1,11 +1,13 @@
-import React from "react";
+import React, { useState } from "react";
 import "./nav.css";
 import { Link } from "react-router-dom";
 
 const Nav = () => {
+  const [open, setOpen] = useState(false);
+
   return (
     <nav className="PP">
-      
+
       <div className="navdiv1">
         <div className="logoo"></div>
 
@@ -16,18 +18,22 @@ const Nav = () => {
       </div>
 
       <div className="nav-wrapper">
-        <div className="nav-dot">
+        <div
+          className={`nav-dot ${open ? "open" : ""}`}
+          onClick={() => setOpen(!open)}
+        >
           <div className="nav-menu">
-            <Link className="navtext" to="/home">HOME</Link>
-            <Link className="navtext" to="/designers">DESIGNERS</Link>
-            <Link className="navtext" to="/schedule">SCHEDULE</Link>
-            <Link className="navtext" to="/tickets">TICKETS</Link>
-            <Link className="navtext" to="/about">ABOUT</Link>
+            <Link onClick={() => setOpen(false)} to="/home">HOME</Link>
+            <Link onClick={() => setOpen(false)} to="/designers">DESIGNERS</Link>
+            <Link onClick={() => setOpen(false)} to="/schedule">SCHEDULE</Link>
+            <Link onClick={() => setOpen(false)} to="/tickets">TICKETS</Link>
+            <Link onClick={() => setOpen(false)} to="/about">ABOUT</Link>
           </div>
         </div>
       </div>
 
       <div className="lan"></div>
+
     </nav>
   );
 };

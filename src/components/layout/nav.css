@@ -2,33 +2,38 @@
   font-family: 'in';
   src: url(../../fonts/Inter-VariableFont_opsz\,wght.ttf);
 }
+
 @font-face {
   font-family: 'mi';
   src: url(../../fonts/micross.ttf);
 }
+
 @font-face {
   font-family: 'play';
   src: url(../../fonts/PlayfairDisplay-VariableFont_wght.ttf);
 }
+
 nav {
   position: fixed;
   top: 0;
   left: 0;
   width: 100%;
-
   display: flex;
   align-items: center;
   justify-content: space-between;
   z-index: 9999;
 }
-.PP{
-    padding: 25px 60px;
+
+.PP {
+  padding: 25px 60px;
 }
+
 .navdiv1 {
   display: flex;
   align-items: center;
   gap: 15px;
 }
+
 .logoo {
   width: 86px;
   height: 57px;
@@ -37,25 +42,27 @@ nav {
   background-repeat: no-repeat;
   background-position: center;
 }
+
 .logotextdi {
   display: flex;
   flex-direction: column;
   line-height: 1;
 }
+
 .egyy {
   color: white;
   font-family: "play";
   font-size: 18px;
   letter-spacing: 2px;
-  margin: 0;
 }
+
 .fashionweekk {
   color: rgba(255,255,255,0.7);
   font-family: "in";
   font-size: 12px;
   letter-spacing: 2px;
-  margin: 0;
 }
+
 .nav-wrapper {
   position: fixed;
   left: 50%;
@@ -64,42 +71,49 @@ nav {
   z-index: 10000;
 }
 
+/* DOT */
 .nav-dot {
   width: 67px;
   height: 29px;
   border-radius: 26px;
-  background: rgba(255, 255, 255, 0.864);
+  background: rgba(255,255,255,0.85);
   border: 1px solid rgba(255,255,255,0.15);
   cursor: pointer;
   position: relative;
-  transition: all 0.6s cubic-bezier(0.16, 1, 0.3, 1);
-  box-shadow: 0 0 12px rgba(255,255,255,0.15);
+  transition: all 0.5s ease;
 }
+
+/* desktop hover expand */
 .nav-dot:hover {
   width: 420px;
   height: 46px;
   border-radius: 999px;
-
   background: rgba(255,255,255,0.05);
-  border: 1px solid rgba(255,255,255,0.25);
-  box-shadow: 0 0 25px rgba(255,255,255,0.12);
 }
+
+/* MENU */
 .nav-menu {
   position: absolute;
   top: 50%;
   left: 50%;
   transform: translate(-50%, -50%) scale(0.9);
   display: flex;
-  align-items: center;
   gap: 22px;
-  padding: 10px 24px;
   opacity: 0;
   pointer-events: none;
-  transition: all 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+  transition: all 0.5s ease;
   white-space: nowrap;
 }
 
+/* desktop hover open */
 .nav-dot:hover .nav-menu {
+  opacity: 1;
+  pointer-events: auto;
+  transform: translate(-50%, -50%) scale(1);
+}
+
+/* mobile open state */
+.nav-dot.open .nav-menu {
   opacity: 1;
   pointer-events: auto;
   transform: translate(-50%, -50%) scale(1);
@@ -108,24 +122,13 @@ nav {
 .nav-menu a {
   color: rgba(255,255,255,0.6);
   text-decoration: none;
-  font-size: 13px;
   font-family: "in";
-  opacity: 0;
-  transform: translateY(6px);
-  transition: all 0.4s ease;
+  font-size: 13px;
+  transition: 0.3s;
 }
-.nav-dot:hover .nav-menu a {
-  opacity: 1;
-  transform: translateY(0);
-}
-.nav-dot:hover .nav-menu a:nth-child(1) { transition-delay: 0.05s; }
-.nav-dot:hover .nav-menu a:nth-child(2) { transition-delay: 0.1s; }
-.nav-dot:hover .nav-menu a:nth-child(3) { transition-delay: 0.15s; }
-.nav-dot:hover .nav-menu a:nth-child(4) { transition-delay: 0.2s; }
-.nav-dot:hover .nav-menu a:nth-child(5) { transition-delay: 0.25s; }
 
 .nav-menu a:hover {
-  color: white;
+  color: #fff;
 }
 
 .lan {
@@ -134,10 +137,46 @@ nav {
   background-image: url(../../assets/LANVector.png);
   background-size: contain;
   background-repeat: no-repeat;
-  opacity: 0.8;
-  transition: 0.3s ease;
 }
-.lan:hover {
-  opacity: 1;
-  transform: rotate(10deg);
+
+
+@media (max-width: 900px) {
+
+  .PP {
+    padding: 15px 20px;
+  }
+
+  .nav-wrapper {
+    top: 20px;
+    left: auto;
+    right: 20px;
+    transform: none;
+  }
+
+  .nav-dot {
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+  }
+
+  .nav-dot:hover {
+    width: 50px;
+    height: 50px;
+  }
+
+  .nav-menu {
+    position: fixed;
+    top: 70px;
+    right: 20px;
+    flex-direction: column;
+    background: rgba(0,0,0,0.85);
+    backdrop-filter: blur(12px);
+    padding: 18px;
+    border-radius: 12px;
+    gap: 14px;
+  }
+
+  .lan {
+    display: none;
+  }
 }

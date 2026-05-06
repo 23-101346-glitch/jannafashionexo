@@ -459,26 +459,139 @@ line-height: 45px; /* 225% */
 
 
 
-
 @media (max-width: 900px) {
-    .about-section {
-        flex-direction: column;
-        justify-content: center;
-        padding-top: 120px;
-    }
 
-    .about-left {
-        width: 100%;
-        text-align: center;
-        align-items: center;
-    }
+  .about-section{
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    padding: 120px 20px 60px;
+    text-align: center;
+  }
 
-    .about-right {
-        width: 100%;
-        height: 500px;
-    }
+  .about-left{
+    width: 100%;
+    align-items: center;
+  }
 
-    .about-title {
-        font-size: 16vw;
-    }
+  .about-right{
+    width: 100%;
+    height: 400px;
+  }
+
+  .about-title{
+    font-size: 18vw;
+  }
+
+  .about-text{
+    width: 100%;
+    max-width: 90%;
+  }
+
+  .atp,
+  .atpp{
+    width: 100%;
+    padding: 0 20px;
+    font-size: 16px;
+    line-height: 28px;
+  }
+
+  .abts3div{
+    width: 100%;
+    flex-direction: column;
+    align-items: center;
+    gap: 60px;
+    height: auto;
+  }
+
+  .ad1{
+    width: 100%;
+    height: auto;
+    text-align: center;
+    align-items: center;
+  }
+
+  .abs3div{
+    width: 100%;
+    flex-direction: column;
+    align-items: center;
+    height: auto;
+    gap: 30px;
+  }
+
+  .analsis{
+    width: 90%;
+    height: auto;
+  }
+
+  .s22{
+    height: auto;
+    padding: 120px 20px;
+  }
+
+  .bg-img{
+    width: 120px;
+  }
+
+  .img2{
+    width: 140px;
+  }
+
+  .abts5{
+    height: auto;
+    padding: 80px 20px;
+  }
+
+  .abts5d{
+    flex-direction: column;
+    width: 100%;
+    height: auto;
+    gap: 40px;
+  }
+
+  .abts5p{
+    width: 100%;
+    height: 400px;
+    background-size: cover;
+    background-position: center;
+  }
+
+  .abts5d2{
+    width: 100%;
+    height: auto;
+    gap: 30px;
+  }
+
+  .worldclassdiv{
+    width: 100%;
+  }
+
+  .blackdiv{
+    width: 95%;
+    height: auto;
+    padding: 60px 20px;
+  }
+
+  .bd2{
+    width: 100%;
+  }
+
+  .pbd{
+    width: 100%;
+    font-size: 16px;
+    line-height: 28px;
+  }
+
+  .emaildiv{
+    flex-direction: column;
+    width: 100%;
+  }
+
+  .email{
+    width: 100%;
+  }
+
+  .ebt{
+    width: 100%;
+  }
 }

@@ -1,72 +1,94 @@
 .ttschdivbt{
-    display: flex;
-    height: 102.637px;
-    padding: 26.039px 26.053px 26.907px 26.039px;
-    justify-content: center;
-    align-items: flex-start;
-    gap: 26.039px;
-    flex-shrink: 0;
-    align-self: stretch;
-    border-bottom: 0.868px solid rgba(255, 255, 255, 0.10);
+  display:flex;
+  align-items:center;
+  justify-content: space-between;
+width: 100%;
+  padding:20px;
+  border-bottom:1px solid rgba(255,255,255,0.1);
+  transition:0.4s;
+  overflow:hidden;
 }
+
+.ttschdivbt:hover{
+  transform:translateX(8px);
+  background:rgba(255,255,255,0.04);
+}
+
 .dateee{
-    display: flex;
-padding: 0 93.424px 0 0;
-align-items: center;
-align-self: stretch;
-color: #FFF;
-font-family: 'in';
-font-size: 26.039px;
-font-style: normal;
-font-weight: 300;
-line-height: 39.058px; /* 150% */
+  font-size:22px;
+  color:#fff;
+  min-width:80px;
 }
+
 .schnameediv{
-    display: flex;
-width: 533.364px;
-flex-direction: column;
-align-items: flex-start;
-gap: 4.34px;
+  display:flex;
+  flex-direction:column;
+  gap:4px;
+  flex:1;
 }
+
 .n1{
-    color: #FFF;
-font-family: 'in';
-font-size: 17.359px;
-font-style: normal;
-font-weight: 600;
-line-height: 22.567px; /* 130% */
-letter-spacing: 0.868px;
+  color:#fff;
+  font-size:16px;
+  font-weight:600;
 }
+
 .n2{
-    color: rgba(255, 255, 255, 0.60);
-font-family: 'in';
-font-size: 15.189px;
-font-style: normal;
-font-weight: 400;
-line-height: 22.784px; /* 150% */
+  color:rgba(255,255,255,0.6);
+  font-size:14px;
 }
+
 .place{
-    display: flex;
-width: 346.887px;
-height: 49.691px;
-padding: 14.267px 0 14.267px 261.569px;
-align-items: center;
-gap: 8.68px;
+  display:flex;
+  align-items:center;
+  gap:6px;
+  min-width:120px;
 }
 
 .placediv{
-    width: 8.68px;
-height: 8.68px;
-flex-shrink: 0;
-border-radius: 29123982px;
-background: #FFF;
+  width:8px;
+  height:8px;
+  border-radius:50%;
+  background:#fff;
 }
+
 .placetext{
-color: rgba(255, 255, 255, 0.60);
-font-family: 'in';
-font-size: 14.104px;
-font-style: normal;
-font-weight: 400;
-line-height: 21.157px; /* 150% */
-letter-spacing: 0.705px;
+  font-size:13px;
+  color:rgba(255,255,255,0.6);
+}
+
+.bookbtn{
+  padding:8px 18px;
+  border:1px solid rgba(255,255,255,0.3);
+  background:transparent;
+  color:#fff;
+  cursor:pointer;
+  white-space:nowrap;
+  transition:0.3s;
+}
+
+.bookbtn:hover{
+  background:#fff;
+  color:#000;
+}
+@media (max-width: 768px){
+
+  .ttschdivbt{
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 12px;
+  }
+
+  .schnameediv{
+    width: 100%;
+  }
+
+  .place{
+    width: 100%;
+  }
+
+  .bookbtn{
+    width: 100%;
+    text-align: center;
+  }
 }
