@@ -7,10 +7,12 @@
     gap: -21px;
 }
 .tickpic2{
-    width: 311px;
-    height: 243px;
-    border-radius: 16.746px 0 0 16.746px;
-    background: linear-gradient(0deg, rgba(0, 0, 0, 0.60) 0%, rgba(0, 0, 0, 0.00) 100%),  lightgray 50% / cover no-repeat;
+  width: 311px;
+  height: 243px;
+  object-fit: cover;
+  object-position: center;
+  border-radius: 16.746px 0 0 16.746px;
+  display: block;
 }
 .polka {
   width: 298px;

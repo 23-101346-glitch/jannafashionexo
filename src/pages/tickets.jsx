@@ -2,6 +2,7 @@ import React, { useEffect, useState } from 'react';
 import './tickets.css';
 import Nav from '../components/layout/nav';
 import Ticcket from '../components/common/ticcket';
+import Footer from '../components/layout/Footer';
 
 const Tickets = () => {
   const [loaded, setLoaded] = useState(false);
@@ -34,18 +35,17 @@ const Tickets = () => {
                 <p className="desp">
                     Select the perfect pass for your Egypt Fashion Week experience
                 </p>
-                  <Ticcket 
-                    ticctitle='SINGLE SHOW'
-                    ticcp='Access to one runway show of your choice'
-                    yelltext1='One show access'
-                    yelltext2='General seating'
-                    yelltext3='Event program'
-                    ticprice='50 EGP'
-                    
-                    />
+                  <Ticcket />
+                   <div className='imortanttefw'>
+                        <h2>IMPORTANT NOTICE</h2>
+                        <p className="inp">
+                        Schedule subject to change. Ticket holders will receive updates via email. Doors open 30 minutes prior to show time. Late arrivals may not be seated. All tickets are non-refundable. Children under 12 must be accompanied by an adult. VIP ticket holders gain access to exclusive backstage areas and designer meet-and-greets.
+                        </p>
+                    </div>
         </div>
-      
+       
       </section>
+      <Footer />
     </>
   );
 };

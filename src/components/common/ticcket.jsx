@@ -1,252 +1,140 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import './ticcket.css';
 import Ticket2 from './ticket2';
-import ttt from '../../assets/tttttttttt2Container.png'
+import { supabase } from '../../supabase';
+import ttt from '../../assets/tttttttttt2Container.png';
+import ttt1 from '../../assets/efw1.jpg';
+import ttt2 from '../../assets/efw2.jpg';
+import ttt3 from '../../assets/efw3.jpg';
+import ttt4 from '../../assets/efw4.jpg';
+import ttt5 from '../../assets/efw5.jpg';
+import ttt6 from '../../assets/efw6.jpg';
 
-const Ticcket = (props) => {
+const imageMap = {
+  "tttttttttt2Container.png": ttt,
+  "efw1.jpg": ttt1,
+  "efw2.jpg": ttt2,
+  "efw3.jpg": ttt3,
+  "efw4.jpg": ttt4,
+  "efw5.jpg": ttt5,
+  "efw6.jpg": ttt6
+};
 
-  const [count, setCount] = useState(1); 
+const Ticcket = () => {
+  const [tickets, setTickets] = useState([]);
+  const [counts, setCounts] = useState([]);
+  const [loading, setLoading] = useState(true);
+
+  useEffect(() => {
+    const fetchTickets = async () => {
+      const { data, error } = await supabase
+        .from('tickets')
+        .select('*');
+
+      if (error) {
+        console.error(error);
+        return;
+      }
+
+      setTickets(data || []);
+      setCounts(Array(data.length).fill(1));
+      setLoading(false);
+    };
+
+    fetchTickets();
+  }, []);
+
+  const increase = (index) => {
+    setCounts(prev =>
+      prev.map((item, i) =>
+        i === index ? item + 1 : item
+      )
+    );
+  };
+
+  const decrease = (index) => {
+    setCounts(prev =>
+      prev.map((item, i) =>
+        i === index ? Math.max(1, item - 1) : item
+      )
+    );
+  };
+
+  if (loading) {
+    return <p style={{ color: 'white' }}>Loading tickets...</p>;
+  }
 
   return (
-    <>
     <div className='bigdiv'>
-          <div className='actualticket'>
-        <Ticket2 
-        tickpic2={ttt}
-        efwtt='EFW'
-        singelshow='SINGLE SHOW'
-        efwtt2='EGYPT FASHION'
-        singelshow2='WEEK 2026'/>
-        <div className='infodivtt'>
-          <h5 className='ttttitle'>{props.ticctitle}</h5>
-          <p className='ticcp'>{props.ticcp}</p>
 
-          <div className='yeelowdo'>
-            <div className='yelchild'>
-              <div className='yellowdot'></div>
-              <h5 className='yellowtext'>{props.yelltext1}</h5>
-            </div>
+      {tickets.map((ticket, index) => (
 
-            <div className='yelchild'>
-              <div className='yellowdot'></div>
-              <h5 className='yellowtext'>{props.yelltext2}</h5>
-            </div>
+        <div className='actualticket' key={ticket.id}>
+          <Ticket2
+            tickpic2={imageMap[ticket.image]}
+            efwtt='EFW'
+            singelshow={ticket.type}
+            efwtt2='EGYPT FASHION'
+            singelshow2='WEEK 2026'
+          />
 
-            <div className='yelchild'>
-              <div className='yellowdot'></div>
-              <h5 className='yellowtext'>{props.yelltext3}</h5>
-            </div>
-          </div>
+          <div className='infodivtt'>
 
-          <div className='ticcprice'>
-                <h5 className='ticpriceee'>{props.ticprice}</h5>
+            <h5 className='ttttitle'>
+              {ticket.title}
+            </h5>
 
-                <div className='numberofticket'>
-                    <button onClick={() => setCount(prev => Math.max(1, prev - 1))}>
-                        −
-                    </button>
+            <p className='ticcp'>
+              {ticket.description}
+            </p>
 
-                    <span>{count}</span>
+            <div className='yeelowdo'>
 
-                    <button onClick={() => setCount(prev => prev + 1)}>
-                        +
-                    </button>
+              {ticket.features?.map((feature, i) => (
+                <div className='yelchild' key={i}>
+                  <div className='yellowdot'></div>
+
+                  <h5 className='yellowtext'>
+                    {feature}
+                  </h5>
                 </div>
+              ))}
+
+            </div>
+
+            <div className='ticcprice'>
+
+              <h5 className='ticpriceee'>
+                {ticket.price}
+              </h5>
+
+              <div className='numberofticket'>
+
+                <button onClick={() => decrease(index)}>
+                  −
+                </button>
+
+                <span>
+                  {counts[index]}
+                </span>
+
+                <button onClick={() => increase(index)}>
+                  +
+                </button>
+
+              </div>
+            </div>
+
+            <button className='atc'>
+              ADD TO CART
+            </button>
+
           </div>
-          <button className='atc'>ADD TO CART</button>
         </div>
 
-      </div>
-      <div className='actualticket'>
-        <Ticket2 
-        tickpic2={ttt}
-        efwtt='EFW'
-        singelshow='SINGLE SHOW'
-        efwtt2='EGYPT FASHION'
-        singelshow2='WEEK 2026'/>
-        <div className='infodivtt'>
-          <h5 className='ttttitle'>{props.ticctitle}</h5>
-          <p className='ticcp'>{props.ticcp}</p>
+      ))}
 
-          <div className='yeelowdo'>
-            <div className='yelchild'>
-              <div className='yellowdot'></div>
-              <h5 className='yellowtext'>{props.yelltext1}</h5>
-            </div>
-
-            <div className='yelchild'>
-              <div className='yellowdot'></div>
-              <h5 className='yellowtext'>{props.yelltext2}</h5>
-            </div>
-
-            <div className='yelchild'>
-              <div className='yellowdot'></div>
-              <h5 className='yellowtext'>{props.yelltext3}</h5>
-            </div>
-          </div>
-
-          <div className='ticcprice'>
-                <h5 className='ticpriceee'>{props.ticprice}</h5>
-
-                <div className='numberofticket'>
-                    <button onClick={() => setCount(prev => Math.max(1, prev - 1))}>
-                        −
-                    </button>
-
-                    <span>{count}</span>
-
-                    <button onClick={() => setCount(prev => prev + 1)}>
-                        +
-                    </button>
-                </div>
-          </div>
-          <button className='atc'>ADD TO CART</button>
-        </div>
-
-      </div>
-      <div className='actualticket'>
-        <Ticket2 
-        tickpic2={ttt}
-        efwtt='EFW'
-        singelshow='SINGLE SHOW'
-        efwtt2='EGYPT FASHION'
-        singelshow2='WEEK 2026'/>
-        <div className='infodivtt'>
-          <h5 className='ttttitle'>{props.ticctitle}</h5>
-          <p className='ticcp'>{props.ticcp}</p>
-
-          <div className='yeelowdo'>
-            <div className='yelchild'>
-              <div className='yellowdot'></div>
-              <h5 className='yellowtext'>{props.yelltext1}</h5>
-            </div>
-
-            <div className='yelchild'>
-              <div className='yellowdot'></div>
-              <h5 className='yellowtext'>{props.yelltext2}</h5>
-            </div>
-
-            <div className='yelchild'>
-              <div className='yellowdot'></div>
-              <h5 className='yellowtext'>{props.yelltext3}</h5>
-            </div>
-          </div>
-
-          <div className='ticcprice'>
-                <h5 className='ticpriceee'>{props.ticprice}</h5>
-
-                <div className='numberofticket'>
-                    <button onClick={() => setCount(prev => Math.max(1, prev - 1))}>
-                        −
-                    </button>
-
-                    <span>{count}</span>
-
-                    <button onClick={() => setCount(prev => prev + 1)}>
-                        +
-                    </button>
-                </div>
-          </div>
-          <button className='atc'>ADD TO CART</button>
-        </div>
-
-      </div>
-      <div className='actualticket'>
-        <Ticket2 
-        tickpic2={ttt}
-        efwtt='EFW'
-        singelshow='SINGLE SHOW'
-        efwtt2='EGYPT FASHION'
-        singelshow2='WEEK 2026'/>
-        <div className='infodivtt'>
-          <h5 className='ttttitle'>{props.ticctitle}</h5>
-          <p className='ticcp'>{props.ticcp}</p>
-
-          <div className='yeelowdo'>
-            <div className='yelchild'>
-              <div className='yellowdot'></div>
-              <h5 className='yellowtext'>{props.yelltext1}</h5>
-            </div>
-
-            <div className='yelchild'>
-              <div className='yellowdot'></div>
-              <h5 className='yellowtext'>{props.yelltext2}</h5>
-            </div>
-
-            <div className='yelchild'>
-              <div className='yellowdot'></div>
-              <h5 className='yellowtext'>{props.yelltext3}</h5>
-            </div>
-          </div>
-
-          <div className='ticcprice'>
-                <h5 className='ticpriceee'>{props.ticprice}</h5>
-
-                <div className='numberofticket'>
-                    <button onClick={() => setCount(prev => Math.max(1, prev - 1))}>
-                        −
-                    </button>
-
-                    <span>{count}</span>
-
-                    <button onClick={() => setCount(prev => prev + 1)}>
-                        +
-                    </button>
-                </div>
-          </div>
-          <button className='atc'>ADD TO CART</button>
-        </div>
-
-      </div>
-      <div className='actualticket'>
-        <Ticket2 
-        tickpic2={ttt}
-        efwtt='EFW'
-        singelshow='SINGLE SHOW'
-        efwtt2='EGYPT FASHION'
-        singelshow2='WEEK 2026'/>
-        <div className='infodivtt'>
-          <h5 className='ttttitle'>{props.ticctitle}</h5>
-          <p className='ticcp'>{props.ticcp}</p>
-
-          <div className='yeelowdo'>
-            <div className='yelchild'>
-              <div className='yellowdot'></div>
-              <h5 className='yellowtext'>{props.yelltext1}</h5>
-            </div>
-
-            <div className='yelchild'>
-              <div className='yellowdot'></div>
-              <h5 className='yellowtext'>{props.yelltext2}</h5>
-            </div>
-
-            <div className='yelchild'>
-              <div className='yellowdot'></div>
-              <h5 className='yellowtext'>{props.yelltext3}</h5>
-            </div>
-          </div>
-
-          <div className='ticcprice'>
-                <h5 className='ticpriceee'>{props.ticprice}</h5>
-
-                <div className='numberofticket'>
-                    <button onClick={() => setCount(prev => Math.max(1, prev - 1))}>
-                        −
-                    </button>
-
-                    <span>{count}</span>
-
-                    <button onClick={() => setCount(prev => prev + 1)}>
-                        +
-                    </button>
-                </div>
-          </div>
-          <button className='atc'>ADD TO CART</button>
-        </div>
-
-      </div>
     </div>
-    </>
   );
 };
 

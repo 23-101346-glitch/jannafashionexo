@@ -952,7 +952,106 @@ h4 {
 .ft-legal { display: flex; gap: 22px; }
 .ft-legal-link { color: rgba(255,255,255,0.18); font-family: 'in'; font-size: 11px; text-decoration: none; transition: color 0.3s ease; }
 .ft-legal-link:hover { color: rgba(255,255,255,0.5); }
+.popupOverlay{
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.7);
+    backdrop-filter: blur(10px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 99999;
+    animation: fadeIn 0.4s ease;
+}
 
+.popup{
+    width: 500px;
+    padding: 50px;
+    border-radius: 30px;
+    background: rgba(255,255,255,0.05);
+    border: 1px solid rgba(255,255,255,0.1);
+    backdrop-filter: blur(20px);
+    position: relative;
+    text-align: center;
+    overflow: hidden;
+}
+
+.popup::before{
+    content: '';
+    position: absolute;
+    width: 300px;
+    height: 300px;
+    background: rgba(255,255,255,0.05);
+    border-radius: 50%;
+    top: -120px;
+    right: -120px;
+}
+
+.popupTitle{
+    color: white;
+    font-size: 32px;
+    font-family: 'boska';
+    margin-bottom: 20px;
+    position: relative;
+    z-index: 2;
+}
+
+.popupText{
+    color: rgba(255,255,255,0.7);
+    font-size: 16px;
+    line-height: 180%;
+    margin-bottom: 35px;
+    position: relative;
+    z-index: 2;
+}
+
+.popupBtn{
+    width: 100%;
+    height: 60px;
+    border-radius: 100px;
+    border: none;
+    background: white;
+    color: black;
+    font-family: 'in';
+    font-size: 14px;
+    letter-spacing: 2px;
+    cursor: pointer;
+    transition: 0.3s;
+    position: relative;
+    z-index: 2;
+}
+
+.popupBtn:hover{
+    transform: scale(1.03);
+}
+
+.closePopup{
+    position: absolute;
+    top: 20px;
+    right: 20px;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    border: 1px solid rgba(255,255,255,0.2);
+    background: transparent;
+    color: white;
+    font-size: 24px;
+    cursor: pointer;
+    z-index: 5;
+}
+
+.closePopup:hover{
+    background: rgba(255,255,255,0.08);
+}
+
+@keyframes fadeIn{
+    from{
+        opacity: 0;
+    }
+    to{
+        opacity: 1;
+    }
+}
 @media (max-width: 1100px) {
   .s2div { width: 420px; }
   .designersOverlay { width: 88%; }

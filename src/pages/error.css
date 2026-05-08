@@ -1,0 +1,108 @@
+@font-face {
+  font-family: 'in';
+  src: url(../../src/fonts/Inter-VariableFont_opsz\,wght.ttf);
+}
+
+@font-face {
+  font-family: 'play';
+  src: url(../fonts/PlayfairDisplay-VariableFont_wght.ttf);
+}
+body {
+  margin: 0;
+  background: #0b0c08;
+  overflow: hidden;
+  font-family: 'in';
+}
+.errorsection {
+  width: 100%;
+  height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  background: radial-gradient(circle at center, #151611, #0b0c08);
+}
+.noise {
+  position: absolute;
+  inset: 0;
+  background-image: url("https://grainy-gradients.vercel.app/noise.svg");
+  opacity: 0.05;
+  pointer-events: none;
+}
+.glow-orb {
+  position: absolute;
+  width: 400px;
+  height: 400px;
+  filter: blur(120px);
+  opacity: 0.25;
+  border-radius: 50%;
+}
+.orb1 {
+  background: #c8ff00;
+  top: 10%;
+  left: 20%;
+}
+.orb2 {
+  background: #ffffff;
+  bottom: 10%;
+  right: 15%;
+}
+.errorcard {
+  text-align: center;
+  z-index: 2;
+  max-width: 600px;
+  padding: 40px;
+}
+.error-topline {
+  font-size: 11px;
+  letter-spacing: 3px;
+  color: #777;
+  margin-bottom: 20px;
+}
+.glitch {
+  font-size: 140px;
+  font-family: 'play';
+  color: #fff;
+  position: relative;
+  letter-spacing: 10px;
+  margin: 0;
+}
+.errorcard h2 {
+  font-size: 20px;
+  color: #e5e5e5;
+  margin-top: -10px;
+  font-weight: 500;
+  letter-spacing: 1px;
+}
+.errorcard p {
+  color: #888;
+  font-size: 13px;
+  margin-top: 15px;
+  line-height: 1.6;
+}
+.error-actions {
+  margin-top: 30px;
+  display: flex;
+  gap: 15px;
+  justify-content: center;
+}
+.error-actions button {
+  padding: 12px 18px;
+  border: 1px solid rgba(255,255,255,0.15);
+  background: transparent;
+  color: white;
+  font-size: 12px;
+  letter-spacing: 2px;
+  cursor: pointer;
+  transition: 0.3s ease;
+}
+.error-actions button:hover {
+  background: white;
+  color: black;
+}
+.error-footer {
+  margin-top: 40px;
+  font-size: 10px;
+  letter-spacing: 2px;
+  color: #555;
+}

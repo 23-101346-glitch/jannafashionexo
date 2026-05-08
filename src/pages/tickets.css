@@ -13,50 +13,53 @@
   src: url(../fonts/PlayfairDisplay-VariableFont_wght.ttf);
 }
 
-html, body {
+html,
+body {
   margin: 0;
   padding: 0;
   background: #11120D;
   overflow-x: hidden;
   scroll-behavior: smooth;
 }
-
-
 .titlesec1 {
   width: 100%;
-  height: 800px;
+  min-height: 800px;
   display: flex;
   justify-content: center;
   align-items: center;
   position: relative;
   z-index: 1;
+  padding: 0 20px;
+  box-sizing: border-box;
 }
 
 .ticketstitle {
-  width: 80%;
+  width: 100%;
   max-width: 1133px;
   height: 285px;
+
   background-image: url(../assets/titleticket.png);
   background-size: contain;
   background-repeat: no-repeat;
   background-position: center;
+
   margin-top: -200px;
 }
-
-
 .tickets-grid {
   width: 100%;
   height: 650px;
+
   display: flex;
   justify-content: center;
   align-items: center;
-  position: relative;
 
+  position: relative;
   z-index: 10;
+
   margin-top: -500px;
+
   perspective: 1600px;
 }
-
 
 .ticketpng {
   width: 306px;
@@ -67,22 +70,35 @@ html, body {
   background-position: center;
 
   position: absolute;
+
   border-radius: 12px;
 
   opacity: 0;
+
   transform: translate(0px, 140px) scale(0.6) rotate(0deg);
 
-  filter: drop-shadow(0px 20px 35px rgba(0,0,0,0.45));
+  filter: drop-shadow(0px 20px 35px rgba(0, 0, 0, 0.45));
 }
-
 
 .ticketpng.show {
   opacity: 1;
-  animation: fanOut 2.8s cubic-bezier(0.16, 1, 0.3, 1) forwards;
-  animation-delay: calc(var(--i) * 0.2s);
+  animation: fanOut 2.6s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  animation-delay: calc(var(--i) * 0.18s);
 }
 
+.ticketss2d {
+  animation: bgFloat 8s ease-in-out infinite alternate;
+}
 
+@keyframes bgFloat {
+  from {
+    background-position: center 0px;
+  }
+
+  to {
+    background-position: center 20px;
+  }
+}
 
 @keyframes fanOut {
   0% {
@@ -124,21 +140,25 @@ html, body {
       )
       rotate(calc((var(--i) - 2.5) * 10deg))
       scale(1);
+
     opacity: 1;
   }
 }
-.ticketss2{
-    height: 4495px;
-    width: 100%;
-    justify-content: center;
-  
-     display: flex;
-}
-.ticketss2d {
-  width: 1260px;
-  height: 4383px;
+.ticketss2 {
+  width: 100%;
+  display: flex;
+  justify-content: center;
 
-  padding: 200px 50px 0 50px; /* top right bottom left */
+  padding: 0 20px 120px 20px;
+  box-sizing: border-box;
+}
+
+.ticketss2d {
+  width: 100%;
+  max-width: 1260px;
+  min-height: 4383px;
+
+  padding: 200px 50px 120px 50px;
   box-sizing: border-box;
 
   background-image: url(../assets/BIGTICKET.png);
@@ -148,8 +168,80 @@ html, body {
 }
 
 
+.titlesec1,
+.tickets-grid,
+.ticketss2 {
+  opacity: 0;
+  transform: translateY(30px);
+  animation: pageIn 0.9s ease forwards;
+}
 
-@media (max-width: 1024px) {
+.tickets-grid {
+  animation-delay: 0.15s;
+}
+
+.ticketss2 {
+  animation-delay: 0.3s;
+}
+
+@keyframes pageIn {
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.imortanttefw {
+  width: 100%;
+  max-width: 1184px;
+
+  min-height: 239px;
+
+  padding: 40px;
+
+  box-sizing: border-box;
+
+  background: linear-gradient(
+    90deg,
+    rgba(254, 154, 0, 0.1) 0%,
+    rgba(0, 0, 0, 0) 50%,
+    rgba(173, 70, 255, 0.1) 100%
+  );
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+
+  gap: 20px;
+
+  border-radius: 24px;
+
+  margin: auto;
+}
+
+.imortanttefw h2 {
+  color: white;
+  font-size: 38px;
+  text-align: center;
+  margin: 0;
+}
+
+.inp {
+  color: rgba(255, 255, 255, 0.7);
+  text-align: center;
+  font-size: 18px;
+  line-height: 32px;
+  max-width: 900px;
+  margin: 0;
+}
+
+@media (max-width: 1200px) {
+
+  .ticketss2d {
+    padding: 160px 35px 100px 35px;
+  }
+
   .ticketpng {
     width: 240px;
     height: 360px;
@@ -164,52 +256,173 @@ html, body {
         )
         rotate(calc((var(--i) - 2.5) * 10deg))
         scale(1);
+
+      opacity: 1;
     }
   }
 }
+@media (max-width: 992px) {
 
-@media (max-width: 768px) {
-  .ticketpng {
-    width: 180px;
-    height: 270px;
+  .titlesec1 {
+    min-height: 650px;
+  }
+
+  .ticketstitle {
+    height: 220px;
+    margin-top: -120px;
   }
 
   .tickets-grid {
-    margin-top: -600px;
+    height: 500px;
+    margin-top: -350px;
+  }
+
+  .ticketpng {
+    width: 190px;
+    height: 290px;
+  }
+
+  .ticketss2d {
+    padding: 120px 25px 80px 25px;
+    background-size: cover;
+  }
+
+  .imortanttefw {
+    padding: 35px 25px;
+  }
+
+  .imortanttefw h2 {
+    font-size: 30px;
+  }
+
+  .inp {
+    font-size: 16px;
+    line-height: 28px;
   }
 
   @keyframes fanOut {
     100% {
       transform:
         translate(
-          calc((var(--i) - 2.5) * 80px),
+          calc((var(--i) - 2.5) * 90px),
           calc(abs(var(--i) - 2.5) * 6px)
         )
         rotate(calc((var(--i) - 2.5) * 8deg))
         scale(1);
+
+      opacity: 1;
+    }
+  }
+}
+@media (max-width: 768px) {
+
+  .titlesec1 {
+    min-height: 500px;
+  }
+
+  .ticketstitle {
+    height: 160px;
+    margin-top: -80px;
+  }
+
+  .tickets-grid {
+    height: 360px;
+    margin-top: -220px;
+  }
+
+  .ticketpng {
+    width: 140px;
+    height: 210px;
+  }
+
+  .ticketss2 {
+    padding: 0 14px 80px 14px;
+  }
+
+  .ticketss2d {
+    padding: 80px 18px 70px 18px;
+    border-radius: 24px;
+  }
+
+  .imortanttefw {
+    padding: 28px 18px;
+    border-radius: 20px;
+  }
+
+  .imortanttefw h2 {
+    font-size: 24px;
+  }
+
+  .inp {
+    font-size: 14px;
+    line-height: 24px;
+  }
+
+  @keyframes fanOut {
+    100% {
+      transform:
+        translate(
+          calc((var(--i) - 2.5) * 60px),
+          calc(abs(var(--i) - 2.5) * 5px)
+        )
+        rotate(calc((var(--i) - 2.5) * 6deg))
+        scale(1);
+
+      opacity: 1;
     }
   }
 }
 
 @media (max-width: 480px) {
-  .ticketpng {
-    width: 150px;
-    height: 220px;
+
+  .titlesec1 {
+    min-height: 420px;
+  }
+
+  .ticketstitle {
+    height: 120px;
+    margin-top: -40px;
   }
 
   .tickets-grid {
-    margin-top: -520px;
+    height: 260px;
+    margin-top: -120px;
+  }
+
+  .ticketpng {
+    width: 95px;
+    height: 150px;
+  }
+
+  .ticketss2d {
+    padding: 60px 14px 60px 14px;
+  }
+
+  .imortanttefw {
+    gap: 16px;
+    padding: 22px 14px;
+  }
+
+  .imortanttefw h2 {
+    font-size: 20px;
+  }
+
+  .inp {
+    font-size: 13px;
+    line-height: 22px;
   }
 
   @keyframes fanOut {
     100% {
       transform:
         translate(
-          calc((var(--i) - 2.5) * 55px),
-          calc(abs((var(--i) - 2.5)) * 5px)
+          calc((var(--i) - 2.5) * 38px),
+          calc(abs(var(--i) - 2.5) * 4px)
         )
-        rotate(calc((var(--i) - 2.5) * 6deg))
+        rotate(calc((var(--i) - 2.5) * 5deg))
         scale(1);
+
+      opacity: 1;
     }
   }
 }

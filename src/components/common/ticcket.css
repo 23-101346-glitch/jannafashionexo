@@ -1,145 +1,419 @@
 .actualticket{
-    height: 396.133px;
-    align-self: stretch;
-    border-radius: 19.138px;
+    width: 100%;
+    min-height: 396px;
     display: flex;
-    padding: 30px 29px;
     justify-content: space-between;
     align-items: center;
-    border: 0.957px solid rgba(255, 255, 255, 0.10);
-    background: rgba(255, 255, 255, 0.05);
+    gap: 40px;
+
+    padding: 30px;
+    box-sizing: border-box;
+    border-radius: 20px;
+    border: 1px solid rgba(255,255,255,0.10);
+    background: rgba(255,255,255,0.05);
+    backdrop-filter: blur(10px);
+    transition:
+    transform 0.35s ease,
+    box-shadow 0.35s ease,
+    background 0.35s ease;
+    animation: ticketIn 0.7s ease both;
+    overflow: hidden;
 }
+
+.actualticket:hover{
+    transform: translateY(-6px);
+    background: rgba(255,255,255,0.07);
+    box-shadow: 0 20px 60px rgba(0,0,0,0.35);
+}
+
+@keyframes ticketIn{
+    from{
+        opacity: 0;
+        transform: translateY(40px);
+    }
+
+    to{
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
 .infodivtt{
+    width: 100%;
+    max-width: 475px;
+
     display: flex;
-    width: 475.586px;
     flex-direction: column;
     align-items: flex-start;
-    gap: 19px;
+
+    gap: 20px;
 }
+
 .ttttitle{
-    color: #FFF;
-font-size: 28.707px;
-font-style: normal;
-font-weight: 400;
-line-height: 38.277px; /* 133.333% */
-letter-spacing: 2.871px;
+    color: white;
+
+    font-size: 28px;
+    font-weight: 400;
+    line-height: 38px;
+    letter-spacing: 2px;
+
+    margin: 0;
 }
+
 .ticcp{
-    color: rgba(255, 255, 255, 0.60);
-font-family: 'in';
-font-size: 19.138px;
-font-style: normal;
-font-weight: 400;
-line-height: 28.707px; /* 150% */
+    color: rgba(255,255,255,0.60);
+
+    font-family: 'in';
+
+    font-size: 18px;
+    line-height: 28px;
+
+    margin: 0;
 }
+
 .yeelowdo{
     display: flex;
-    height: 90.907px;
     flex-direction: column;
-    align-items: flex-start;
-    gap: 9.569px;
-    align-self: stretch;
+    gap: 12px;
+
+    width: 100%;
 }
+
 .yelchild{
     display: flex;
-    padding-right: 318.84px;
     align-items: center;
-    gap: 9.569px;
-    align-self: stretch;
+    gap: 10px;
+
+    transition: transform 0.25s ease;
 }
+
+.yelchild:hover{
+    transform: translateX(6px);
+}
+
 .yellowdot{
-    width: 7.177px;
-    height: 7.177px;
-    border-radius: 32108666px;
+    min-width: 8px;
+    min-height: 8px;
+
+    border-radius: 50%;
+
     background: #FFB900;
+
+    transition:
+    transform 0.3s ease,
+    box-shadow 0.3s ease;
 }
+
+.yelchild:hover .yellowdot{
+    transform: scale(1.3);
+
+    box-shadow: 0 0 10px rgba(255,185,0,0.6);
+}
+
 .yellowtext{
-    color: rgba(255, 255, 255, 0.50);
+    color: rgba(255,255,255,0.50);
+
     font-family: 'in';
-    font-size: 16.746px;
-    font-style: normal;
-    font-weight: 400;
-    line-height: 23.923px; /* 142.857% */
+
+    font-size: 16px;
+    line-height: 24px;
+
+    margin: 0;
 }
+
 .ticcprice{
-     width: 409.876px;
-    height: 49.745px;
+    width: 100%;
+
     display: flex;
     justify-content: space-between;
+    align-items: center;
+
+    gap: 20px;
 }
+
 .ticpriceee{
-    color: #FFF;
-    font-family: "play";
-    font-size: 43.061px;
-    font-style: normal;
+    color: white;
+
+    font-family: 'play';
+
+    font-size: 42px;
     font-weight: 700;
-    line-height: 47.846px; /* 111.111% */
-}
-.numberofticket {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 20px;
+    line-height: 48px;
 
-  background: rgba(255,255,255,0.05);
-  backdrop-filter: blur(10px);
-
-  padding: 15px 25px;
-  border-radius: 50px;
-
-  width: fit-content;
+    margin: 0;
 }
 
-/* buttons */
-.numberofticket button {
-  width: 40px;
-  height: 40px;
-  border: none;
-  border-radius: 50%;
-
-  background: #1c1d18;
-  color: white;
-  font-size: 22px;
-  cursor: pointer;
-
-  transition: all 0.2s ease;
-}
-
-.numberofticket button:hover {
-  background: #2a2b25;
-  transform: scale(1.1);
-}
-
-/* number */
-.numberofticket span {
-  font-size: 20px;
-  font-family: 'play';
-  color: white;
-  min-width: 30px;
-  text-align: center;
-}
-.atc{
+.numberofticket{
     display: flex;
-    padding: 15.071px 39.376px 13.559px 38.277px;
+    align-items: center;
+    justify-content: center;
+
+    gap: 20px;
+
+    padding: 14px 24px;
+
+    border-radius: 50px;
+
+    background: rgba(255,255,255,0.05);
+
+    backdrop-filter: blur(10px);
+}
+
+.numberofticket button{
+    width: 40px;
+    height: 40px;
+
+    border: none;
+    border-radius: 50%;
+
+    background: #1c1d18;
+
+    color: white;
+
+    font-size: 22px;
+
+    cursor: pointer;
+
+    transition: all 0.25s ease;
+}
+
+.numberofticket button:hover{
+    background: #2f3029;
+
+    transform: scale(1.1);
+
+    box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+}
+
+.numberofticket button:active{
+    transform: scale(0.92);
+}
+
+.numberofticket span{
+    min-width: 30px;
+
+    text-align: center;
+
+    color: white;
+
+    font-family: 'play';
+    font-size: 20px;
+}
+
+.atc{
+    width: fit-content;
+
+    display: flex;
     justify-content: center;
     align-items: center;
-    border-radius: 11.961px;
-    background: #FFF;
-    color: #000;
-    text-align: center;
+
+    padding: 15px 40px;
+
+    border: none;
+    border-radius: 12px;
+
+    background: white;
+    color: black;
+
     font-family: 'in';
-    font-size: 16.746px;
-    font-style: normal;
+    font-size: 16px;
     font-weight: 500;
-    line-height: 23.923px; /* 142.857% */
-    letter-spacing: 1.675px;
+    letter-spacing: 1px;
+
+    cursor: pointer;
+
+    transition: all 0.3s ease;
 }
+
+.atc:hover{
+    transform: translateY(-3px);
+
+    box-shadow: 0 10px 30px rgba(255,255,255,0.15);
+}
+
+.atc:active{
+    transform: scale(0.96);
+}
+
 .bigdiv{
+    width: 100%;
+
     display: flex;
-padding-bottom: 168.46px;
-flex-direction: column;
-align-items: flex-start;
-gap: 38.464px;
-align-self: stretch;
-margin-top: 30px;
+    flex-direction: column;
+
+    gap: 40px;
+
+    margin-top: 30px;
+    padding-bottom: 120px;
+}
+
+.scroll-card{
+    opacity: 0;
+
+    transform: translateY(80px) scale(0.95);
+
+    transition: all 0.7s cubic-bezier(0.16,1,0.3,1);
+}
+
+.scroll-card.show{
+    opacity: 1;
+
+    transform: translateY(0) scale(1);
+}
+
+
+@media (max-width: 1300px){
+
+    .actualticket{
+        flex-direction: column;
+        align-items: center;
+
+        padding: 35px;
+    }
+
+    .infodivtt{
+        max-width: 100%;
+    }
+
+    .ticcprice{
+        width: 100%;
+    }
+}
+
+@media (max-width: 992px){
+
+    .actualticket{
+        padding: 28px;
+        gap: 32px;
+    }
+
+    .ttttitle{
+        font-size: 24px;
+        line-height: 32px;
+    }
+
+    .ticcp{
+        font-size: 16px;
+        line-height: 26px;
+    }
+
+    .ticpriceee{
+        font-size: 36px;
+    }
+
+    .yellowtext{
+        font-size: 15px;
+    }
+}
+
+
+@media (max-width: 768px){
+
+    .bigdiv{
+        gap: 28px;
+        padding-bottom: 90px;
+    }
+
+    .actualticket{
+        padding: 22px;
+        gap: 28px;
+
+        border-radius: 18px;
+    }
+
+    .infodivtt{
+        gap: 16px;
+    }
+
+    .ttttitle{
+        font-size: 22px;
+        line-height: 30px;
+        letter-spacing: 1px;
+    }
+
+    .ticcp{
+        font-size: 15px;
+        line-height: 24px;
+    }
+
+    .yellowtext{
+        font-size: 14px;
+        line-height: 20px;
+    }
+
+    .ticcprice{
+        flex-direction: column;
+        align-items: flex-start;
+
+        gap: 20px;
+    }
+
+    .ticpriceee{
+        font-size: 32px;
+        line-height: 38px;
+    }
+
+    .numberofticket{
+        width: 100%;
+        justify-content: space-between;
+
+        box-sizing: border-box;
+    }
+
+    .atc{
+        width: 100%;
+    }
+}
+
+
+@media (max-width: 480px){
+
+    .actualticket{
+        padding: 18px;
+        gap: 24px;
+    }
+
+    .ttttitle{
+        font-size: 18px;
+        line-height: 24px;
+    }
+
+    .ticcp{
+        font-size: 14px;
+        line-height: 22px;
+    }
+
+    .yellowtext{
+        font-size: 13px;
+        line-height: 18px;
+    }
+
+    .ticpriceee{
+        font-size: 26px;
+        line-height: 32px;
+    }
+
+    .numberofticket{
+        padding: 12px 18px;
+        gap: 15px;
+    }
+
+    .numberofticket button{
+        width: 34px;
+        height: 34px;
+
+        font-size: 18px;
+    }
+
+    .numberofticket span{
+        font-size: 18px;
+    }
+
+    .atc{
+        padding: 14px;
+
+        font-size: 13px;
+
+        border-radius: 10px;
+    }
 }

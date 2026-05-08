@@ -1,10 +1,12 @@
-import React, { useEffect } from 'react';
+import React, { useEffect, useState } from 'react';
 import './designerss.css';
 
 import Nav from '../components/layout/nav';
 import Designers from '../components/common/designers';
 import Footer from '../components/layout/Footer';
+import Arrowbt from '../components/common/arrowbt';
 
+import { supabase } from '../supabase';
 
 import d1 from '../assets/d1.png';
 import d2 from '../assets/d2.png';
@@ -18,9 +20,42 @@ import d9 from '../assets/d9.jpg';
 import d10 from '../assets/d10.jpg';
 import d11 from '../assets/d11.jpg';
 import d12 from '../assets/d12.jpg';
-import Arrowbt from '../components/common/arrowbt';
+
+const imageMap = {
+  d1,
+  d2,
+  d3,
+  d4,
+  d5,
+  d6,
+  d7,
+  d8,
+  d9,
+  d10,
+  d11,
+  d12
+};
 
 const Ourdesigners = () => {
+  const [designers, setDesigners] = useState([]);
+
+  useEffect(() => {
+    const fetchDesigners = async () => {
+      const { data, error } = await supabase
+        .from('designers')
+        .select('*');
+
+      if (error) {
+        console.error(error);
+        return;
+      }
+
+      setDesigners(data || []);
+    };
+
+    fetchDesigners();
+  }, []);
+
   useEffect(() => {
     const sections = document.querySelectorAll('.dsection1');
     const cards = document.querySelectorAll('.designerItem');
@@ -40,20 +75,17 @@ const Ourdesigners = () => {
     cards.forEach((el) => observer.observe(el));
 
     return () => observer.disconnect();
-  }, []);
+  }, [designers]);
 
   return (
     <>
       <Nav />
 
- 
       <section className="dsection1 show">
         <div className="ddesigners1">
           <h4 className="h44">Our Designers</h4>
           <p className="desp">
             Meet the visionary designers showcasing at Egypt Fashion Week 2026.
-            Each brings a unique perspective blending contemporary innovation
-            with cultural heritage.
           </p>
         </div>
       </section>
@@ -61,57 +93,18 @@ const Ourdesigners = () => {
       <section className="designers-section dsection1">
         <div className="designersgrid">
 
-          <div className="designerItem">
-            <Designers dphoto={d1} dtext="Ahmed Hamdy" />
-          </div>
-
-          <div className="designerItem">
-            <Designers dphoto={d2} dtext="Maison Farah Wali" />
-          </div>
-
-          <div className="designerItem">
-            <Designers dphoto={d3} dtext="Salma Khalil" />
-          </div>
-
-          <div className="designerItem">
-            <Designers dphoto={d11} dtext="MARIE LOUIS" />
-          </div>
-
-          <div className="designerItem">
-            <Designers dphoto={d4} dtext="CHRISTINE MASSARANY" />
-          </div>
-
-          <div className="designerItem">
-            <Designers dphoto={d5} dtext="CONCRETE" />
-          </div>
-
-          <div className="designerItem">
-            <Designers dphoto={d6} dtext="DANIELA ASHBA" />
-          </div>
-
-          <div className="designerItem">
-            <Designers dphoto={d7} dtext="EXXY" />
-          </div>
-
-          <div className="designerItem">
-            <Designers dphoto={d8} dtext="MAISON FARAH WALI" />
-          </div>
-
-          <div className="designerItem">
-            <Designers dphoto={d9} dtext="LOULOU ESSENTIALS" />
-          </div>
-
-          <div className="designerItem">
-            <Designers dphoto={d10} dtext="MANZA" />
-          </div>
-
-          <div className="designerItem">
-            <Designers dphoto={d12} dtext="NURIA TELPIAN" />
-          </div>
+          {designers.map((d) => (
+            <div className="designerItem" key={d.id}>
+              <Designers
+                dphoto={imageMap[d.img_key]}
+                dtext={d.name}
+              />
+            </div>
+          ))}
 
         </div>
-        <Arrowbt 
-        arrr='VIEW ALL'/>
+
+        <Arrowbt arrr="VIEW ALL" />
       </section>
 
       <Footer />

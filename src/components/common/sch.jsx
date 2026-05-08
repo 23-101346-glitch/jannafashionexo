@@ -2,68 +2,47 @@ import React from 'react';
 import './sch.css';
 import Schdate from './schdate';
 
-const Shc = (props) => {
+const groupByDate = (data) => {
+  return data.reduce((acc, item) => {
+    if (!acc[item.date]) {
+      acc[item.date] = {
+        day: item.day,
+        events: []
+      };
+    }
+
+    acc[item.date].events.push(item);
+    return acc;
+  }, {});
+};
+
+const Shc = ({ data }) => {
+  const groupedSchedule = groupByDate(data || []);
+
   return (
     <>
-      <div className='schdiv re'>
-        <div className='schd2'>
-          <div className='scht'>
-            <h4>{props.month1}</h4>
-            <p className='wed'>{props.wed1}</p>
-          </div>
+      {Object.entries(groupedSchedule).map(([date, details]) => (
+        <div className="schdiv re" key={date}>
+          <div className="schd2">
+            <div className="scht">
+              <h4>{date}</h4>
+              <p className="wed">{details.day}</p>
+            </div>
 
-          <div className='scchdiv'>
-            <Schdate schdate='14:00' n1='AMINA KHALIL' n2='Desert Bloom SS26' placetext='main hall'/>
-            <Schdate schdate='16:00' n1='HASSAN BOUTIQUE' n2='Metropolitan Nights' placetext='main hall'/>
-            <Schdate schdate='18:00' n1='NOUR DESIGNS' n2='Silk Road' placetext='Grand Stage'/>
+            <div className="scchdiv">
+              {details.events.map((event) => (
+                <Schdate
+                  key={event.id}
+                  schdate={event.time}
+                  n1={event.designer}
+                  n2={event.collection}
+                  placetext={event.location}
+                />
+              ))}
+            </div>
           </div>
         </div>
-      </div>
-
-      <div className='schdiv re'>
-        <div className='schd2'>
-          <div className='scht'>
-            <h4>{props.month2}</h4>
-            <p className='wed'>{props.wed2}</p>
-          </div>
-
-          <div className='scchdiv'>
-            <Schdate schdate='14:00' n1='ZARA ATELIER' n2='Modern Heritage' placetext='main hall'/>
-            <Schdate schdate='16:00' n1='KARIM COUTURE' n2='Gold Dusts' placetext='main hall'/>
-            <Schdate schdate='18:00' n1='LAYLA STUDIO' n2='Ethereal' placetext='Grand Stage'/>
-          </div>
-        </div>
-      </div>
-
-      <div className='schdiv re'>
-        <div className='schd2'>
-          <div className='scht'>
-            <h4>{props.month3}</h4>
-            <p className='wed'>{props.wed3}</p>
-          </div>
-
-          <div className='scchdiv'>
-            <Schdate schdate='14:00' n1='OMAR FASHION HOUSE' n2='Midnight Luxe' placetext='main hall'/>
-            <Schdate schdate='16:00' n1='FATIMA ELEGANCE' n2='White Canvas' placetext='main hall'/>
-            <Schdate schdate='18:00' n1='YASMIN HAUTE' n2='Royal Statement' placetext='main hall'/>
-          </div>
-        </div>
-      </div>
-
-      <div className='schdiv re'>
-        <div className='schd2'>
-          <div className='scht'>
-            <h4>{props.month4}</h4>
-            <p className='wed'>{props.wed4}</p>
-          </div>
-
-          <div className='scchdiv'>
-            <Schdate schdate='14:00' n1='SARA ATELIER' n2='Emerald Dreams' placetext='main hall'/>
-            <Schdate schdate='16:00' n1='MALIK DESIGNS' n2='Timepiece' placetext='main hall'/>
-            <Schdate schdate='18:00' n1='RANA COUTURE' n2='Luxe Minimal' placetext='main hall'/>
-          </div>
-        </div>
-      </div>
+      ))}
     </>
   );
 };

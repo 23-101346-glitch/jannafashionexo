@@ -102,6 +102,7 @@ function useRevealMany(count, threshold = 0.1) {
 }
 
 const Home = () => {
+  const [showPopup, setShowPopup] = useState(true);
   const cardsRef         = useRef([]);
   const s2Ref            = useRef(null);
   const designersRef     = useRef(null);
@@ -191,7 +192,34 @@ const Home = () => {
   return (
     <>
       <Nav />
+      {showPopup && (
+    <div className="popupOverlay">
+      <div className="popup">
+        
+        <button
+          className="closePopup"
+          onClick={() => setShowPopup(false)}
+        >
+          ×
+        </button>
 
+        <h2 className="popupTitle">Egypt Fashion Week</h2>
+
+        <p className="popupText">
+          Get exclusive access to runway shows, backstage content,
+          and designer announcements.
+        </p>
+
+        <button
+          className="popupBtn"
+          onClick={() => setShowPopup(false)}
+        >
+          ENTER EXPERIENCE
+        </button>
+
+      </div>
+    </div>
+  )}
       <div className="page">
 
         <div className="stage">
