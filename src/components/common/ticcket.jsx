@@ -2,6 +2,8 @@ import React, { useEffect, useState } from 'react';
 import './ticcket.css';
 import Ticket2 from './ticket2';
 import { supabase } from '../../supabase';
+import { useNavigate } from 'react-router-dom';
+
 import ttt from '../../assets/tttttttttt2Container.png';
 import ttt1 from '../../assets/efw1.jpg';
 import ttt2 from '../../assets/efw2.jpg';
@@ -21,6 +23,8 @@ const imageMap = {
 };
 
 const Ticcket = () => {
+  const navigate = useNavigate();
+
   const [tickets, setTickets] = useState([]);
   const [counts, setCounts] = useState([]);
   const [loading, setLoading] = useState(true);
@@ -46,9 +50,7 @@ const Ticcket = () => {
 
   const increase = (index) => {
     setCounts(prev =>
-      prev.map((item, i) =>
-        i === index ? item + 1 : item
-      )
+      prev.map((item, i) => (i === index ? item + 1 : item))
     );
   };
 
@@ -58,6 +60,18 @@ const Ticcket = () => {
         i === index ? Math.max(1, item - 1) : item
       )
     );
+  };
+
+  const handleBooking = (ticket, index) => {
+    navigate('/booking', {
+      state: {
+        ticket: {
+          ...ticket,
+          image: imageMap[ticket.image] // ensure correct image
+        },
+        quantity: counts[index]
+      }
+    });
   };
 
   if (loading) {
@@ -70,6 +84,7 @@ const Ticcket = () => {
       {tickets.map((ticket, index) => (
 
         <div className='actualticket' key={ticket.id}>
+
           <Ticket2
             tickpic2={imageMap[ticket.image]}
             efwtt='EFW'
@@ -89,17 +104,14 @@ const Ticcket = () => {
             </p>
 
             <div className='yeelowdo'>
-
               {ticket.features?.map((feature, i) => (
                 <div className='yelchild' key={i}>
                   <div className='yellowdot'></div>
-
                   <h5 className='yellowtext'>
                     {feature}
                   </h5>
                 </div>
               ))}
-
             </div>
 
             <div className='ticcprice'>
@@ -114,9 +126,7 @@ const Ticcket = () => {
                   −
                 </button>
 
-                <span>
-                  {counts[index]}
-                </span>
+                <span>{counts[index]}</span>
 
                 <button onClick={() => increase(index)}>
                   +
@@ -125,7 +135,10 @@ const Ticcket = () => {
               </div>
             </div>
 
-            <button className='atc'>
+            <button
+              className='atc'
+              onClick={() => handleBooking(ticket, index)}
+            >
               ADD TO CART
             </button>
 

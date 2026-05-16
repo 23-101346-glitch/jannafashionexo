@@ -15,7 +15,6 @@ function Loading() {
   const [index, setIndex] = useState(0);
   const [progress, setProgress] = useState(0);
 
-  // IMAGE ANIMATION
   useEffect(() => {
 
     const interval = setInterval(() => {
@@ -26,7 +25,6 @@ function Loading() {
 
   }, []);
 
-  // LOADING %
   useEffect(() => {
 
     const duration = 2000;

@@ -9,6 +9,7 @@ import Ourdesigners from './pages/designerss';
 import Schedule from './pages/schedule';
 import Tickets from './pages/tickets';
 import Error from './pages/error';
+import Booking from './pages/booking';
 
 function Paths() {
   const [loading, setLoading] = useState(true);
@@ -37,6 +38,7 @@ function Paths() {
               <Route path="/schedule" element={<Schedule />} />
                <Route path="/tickets" element={<Tickets />} />
                  <Route path="*" element={<Error />} />
+                 <Route path="/booking" element={<Booking />} />
           </>
         )}
 

@@ -25,7 +25,6 @@ const Schedule = () => {
 
     fetchSchedule();
 
-    // CSS scroll animation trigger
     const elements = document.querySelectorAll('.re');
 
     const observer = new IntersectionObserver((entries) => {
